@@ -1,0 +1,10 @@
+[project]
+name = "rpclat-probe"
+version = "0.1.0"
+description = "JSON-RPC latency and block freshness probe for Ethereum-style endpoints."
+authors = [{ name = "imka2802" }]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+rpclat = "rpclat.__main__:main"
