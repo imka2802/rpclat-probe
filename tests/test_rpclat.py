@@ -101,3 +101,12 @@ class StoreTest(unittest.TestCase):
             self.assertEqual(run_id, 1)
             self.assertEqual(store.latest_blocks(connection), {"local": 12})
             connection.close()
+
+    def test_recent_errors_newest_first(self):
+        samples = [probe.Sample(1.0, 5), probe.Sample(None, None, "timeout")]
+        report = probe.EndpointReport("local", "http://127.0.0.1:8545", samples)
+        with tempfile.TemporaryDirectory() as tmp:
+            connection = store.connect(Path(tmp) / "runs.sqlite3")
+            store.record_run(connection, [report], "2024-01-02T00:00:00+00:00")
+            self.assertEqual(store.recent_errors(connection), [("local", "timeout")])
+            connection.close()
